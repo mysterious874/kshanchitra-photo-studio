@@ -195,35 +195,42 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
   if(!modal||!title||!select||!features){document.getElementById('shoot').value=selectedType;document.getElementById('booking').scrollIntoView({behavior:'smooth'});return;}
   title.textContent=selectedType;intro.textContent='Choose a package budget that works for you.';
   const photoSets={
-   'Pre-Wedding & Couple':['pre-wedding-01.webp','pre-wedding-02.webp','pre-wedding-03.webp','pre-wedding-04.webp','pre-wedding-05.webp'],
+   // Original studio-supplied galleries are kept as-is.
+   'Pre-Wedding & Couple':[
+    'https://staybook.in/_next/image?q=100&url=https%3A%2F%2Fimages.staybook.in%2Fthings-to-do%2Fpune-shaniwar-wada-instant-entry-ticket%2F4.jpg&w=1920',
+    'https://cdn.venuelook.com/uploads/vendoralbums/album_9521/photo_9521_171826263843254.jpg',
+    'https://cdn0.weddingwire.in/article/2547/original/1920/jpg/127452-shashikantshinde-photography.jpeg',
+    'https://i.pinimg.com/originals/c8/ec/16/c8ec16af856be7e49c8c7c5a7a2091d2.jpg',
+    'https://cdn0.weddingwire.in/article/3579/original/1920/jpg/79753-maharashtrian-wedding-pune-dusk-photography-wedding-ceremony.jpeg'
+   ],
    'Maternity & Family':['maternity-and-baby-shower-01.webp','maternity-and-baby-shower-02.webp','maternity-and-baby-shower-03.webp','maternity-and-baby-shower-04.webp','maternity-and-baby-shower-05.webp'],
    'Wedding & Engagement':[
-    'https://static-cdn4-2.vigbo.tech/u81295/37329/blog/6530500/6259172/82587394/1000-203aa6bd5411e10b9cefa9b50d436fad.jpg',
-    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=85'
+    'https://cdn0.weddingwire.in/article/3579/original/1920/jpg/79753-maharashtrian-wedding-pune-dusk-photography-wedding-ceremony.jpeg',
+    'https://cdn0.weddingwire.in/article/2547/original/1920/jpg/127452-shashikantshinde-photography.jpeg',
+    'https://cdn.venuelook.com/uploads/vendoralbums/album_9521/photo_9521_171826263843254.jpg',
+    'https://cdn0.weddingwire.in/vendor/5667/3_2/960/jpeg/shree-sai-video-9_15_245667-1566286847.jpeg',
+    'https://staybook.in/_next/image?q=100&url=https%3A%2F%2Fimages.staybook.in%2Fthings-to-do%2Fpune-shaniwar-wada-instant-entry-ticket%2F4.jpg&w=1920'
    ],
    'Baby & Birthday':[
-    'https://mariusniculae.com/images/portofoliu/aniversare-n/Photo%201.webp',
-    'https://image.jimcdn.com/app/cms/image/transf/none/path/s49b1e608973ce0cd/image/i8259ced0207d54c1/version/1648495107/cake-smash-shooting-hamburg.jpg',
-    'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=85'
+    'https://vaishaliharip.com/wp-content/uploads/2021/11/VHP7825-1-web.jpg',
+    'https://static.wixstatic.com/media/6be13d_519e0693a7964b1884c15006243bab7c~mv2.jpg/v1/fill/w_1334%2Ch_890%2Cq_90%2Cenc_avif%2Cquality_auto/6be13d_519e0693a7964b1884c15006243bab7c~mv2.jpg',
+    'https://static.wixstatic.com/media/6be13d_e0c47540fc2e4ade8c1dd026c74c5725~mv2.jpg/v1/fill/w_1334%2Ch_890%2Cq_90%2Cenc_avif%2Cquality_auto/6be13d_e0c47540fc2e4ade8c1dd026c74c5725~mv2.jpg',
+    'https://www.zoopgo.com/admin/uploads/vendors/3618/icon-1703151701.jpg?v=1.01.14',
+    'https://i.pinimg.com/originals/51/d9/65/51d9651be2619df1f1cd6c18fc24907b.jpg'
    ],
    'Baby Shower':[
-    'https://images-pw.pixieset.com/elementfield/oqPVJn/7Q7A1247-6ec3f6b0-1000.jpg',
-    'https://images.squarespace-cdn.com/content/v1/648b6ca719dfa25d0a2ffa8c/1140301c-4aa1-49a4-8fd7-a46a21849ab4/susie-32.jpg',
-    'https://images-na.ssl-images-amazon.com/images/I/81kY9u9hUtL._UL500_.jpg',
-    'https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85'
+    'https://i.pinimg.com/originals/fc/d9/d0/fcd9d05fc93fd9761e3012cace9070ea.jpg',
+    'https://feeds.abplive.com/onecms/images/uploaded-images/2024/03/30/8f3f8e0218cf466138f6c5f0dc8ae62383d74.jpeg?impolicy=abp_cdn&imwidth=720',
+    'https://i.pinimg.com/originals/44/4e/cc/444ecc91e3353ff296bd4cfe10d9d681.jpg',
+    'https://images.bhaskarassets.com/thumb/730x0/web2images/5483/2020/11/23/untitled-34_1606118466.jpg',
+    'https://images.loksattaimg.com/2025/09/Kunjika-Kalwint-Baby-Shower-2.jpg'
    ],
    'Model Portfolio':[
-    'https://hips.hearstapps.com/hmg-prod/images/315939754-10158694870270964-6190300792512790872-n-1668861583.jpeg',
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85',
-    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85'
+    'https://pratishthani.com/wp-content/uploads/2023/03/Forest-Green-Handloom-Designer-Pallu-Paithani-Saree-_1.jpg',
+    'https://media.assettype.com/saamtv/2023-03/10d96405-6f1b-4adb-91d0-07a512cb6b96/37.jpg',
+    'https://d2etgqdc1jp3yo.cloudfront.net/images/1/19626625/19626625-900_whatsappimage2023-05-03at60203pm%283%29_p.jpeg',
+    'https://images.loksattaimg.com/2023/09/Prajakta-Mali-Yellow-Paithani-Saree-6.jpg',
+    'https://images.loksattaimg.com/2025/07/487723192_18474482839071688_4726592685627669590_n.jpg'
    ]
   };
   const photoGallery=document.getElementById('quotePhotoGallery');
