@@ -52,15 +52,6 @@ body[data-page="about"] #adminPanel,body[data-page="photographers"] #adminPanel,
 body[data-page="contact"] .quote-modal,body[data-page="contact"] #quoteModal{display:none!important}
 body[data-page="about"] main,body[data-page="photographers"] main,body[data-page="branches"] main,body[data-page="contact"] main{min-height:65vh}
 
-.service-card-wrap{min-width:0;display:flex;flex-direction:column;gap:9px}
-.service-card-wrap>.card{width:100%}
-.card .gallery-toggle{background:transparent;color:var(--teal);border:1px solid var(--teal);box-shadow:none}
-.card .gallery-toggle:hover{background:var(--teal);color:#fff}
-.card-gallery{display:none;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:9px 2px 14px;scrollbar-width:thin}
-.service-card-wrap.gallery-open .card-gallery{display:flex}
-.card-gallery img{width:clamp(150px,38%,210px);height:175px;flex:0 0 auto;object-fit:cover;border-radius:5px;scroll-snap-align:start;border:1px solid var(--line)}
-.gallery-empty{font-size:12px;color:var(--muted);padding:12px 4px;margin:0}
-@media(max-width:600px){.card-gallery img{width:72%;height:190px}.service-card-wrap>.card{min-height:145px}}
 
 </style>
 <style>
@@ -417,13 +408,5 @@ document.getElementById('booking')?.addEventListener('click',function(e){if(e.ta
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindKshanchitraFallback);else bindKshanchitraFallback();
 })();
-</script>
-<script>
-function kshanchitraToggleGallery(button){
-  const shell=button.closest('.service-card-wrap');
-  if(!shell)return;
-  const opened=shell.classList.toggle('gallery-open');
-  button.textContent=opened?'HIDE PHOTOS ↑':'VIEW PHOTOS ↓';
-}
 </script>
 </body></html>
