@@ -311,7 +311,7 @@ function choose(v){
  };
  const photoGallery=document.getElementById('quotePhotoGallery');
  const photos=photoSets[v]||[];
- photoGallery.innerHTML=photos.length?photos.map((src,i)=>'<img src="'+src+'" alt="Selected shoot photo '+(i+1)+'" loading="lazy">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
+ photoGallery.innerHTML=photos.length?photos.map(src=>'<img src="'+src+'" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
 
  const packages=document.getElementById('quotePackageArea');
  if(v==='Wedding & Engagement'){
