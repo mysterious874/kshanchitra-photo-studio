@@ -194,6 +194,13 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
   const modal=document.getElementById('quoteModal'),title=document.getElementById('quoteTitle'),intro=document.getElementById('quoteIntro'),packages=document.getElementById('quotePackageArea'),features=document.getElementById('quoteFeatures'),select=document.getElementById('quoteBudget'),customWrap=document.getElementById('customBudgetWrap'),custom=document.getElementById('customBudget');
   if(!modal||!title||!select||!features){document.getElementById('shoot').value=selectedType;document.getElementById('booking').scrollIntoView({behavior:'smooth'});return;}
   title.textContent=selectedType;intro.textContent='Choose a package budget that works for you.';
+  const photoSets={
+   'Pre-Wedding & Couple':['pre-wedding-01.webp','pre-wedding-02.webp','pre-wedding-03.webp','pre-wedding-04.webp','pre-wedding-05.webp'],
+   'Maternity & Family':['maternity-and-baby-shower-01.webp','maternity-and-baby-shower-02.webp','maternity-and-baby-shower-03.webp','maternity-and-baby-shower-04.webp','maternity-and-baby-shower-05.webp']
+  };
+  const photoGallery=document.getElementById('quotePhotoGallery');
+  const photos=photoSets[selectedType]||[];
+  if(photoGallery) photoGallery.innerHTML=photos.length?photos.map((src,i)=>'<img src="'+src+'" alt="Selected shoot photo '+(i+1)+'" loading="lazy">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
   if(selectedType==='Wedding & Engagement'){
    packages.innerHTML='<div class="quote-packages"><div class="quote-package"><h3>Best Wedding</h3><strong>₹28,000</strong><p>35-page album · 300 photos · mini album & calendar · 2-hour 4K video · 2 pen drives</p></div><div class="quote-package"><h3>Premium Wedding</h3><strong>₹42,000</strong><p>Best package plus candid photography, cinematography, 2 reels and 1 trailer</p></div></div>';
   }else{packages.innerHTML='';}
