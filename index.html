@@ -245,7 +245,7 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
   };
   const photoGallery=document.getElementById('quotePhotoGallery');
   const photos=photoSets[selectedType]||[];
-  if(photoGallery) photoGallery.innerHTML=photos.length?photos.map((src,i)=>'<img src="'+src+'" alt="Selected shoot photo '+(i+1)+'" loading="lazy">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
+  if(photoGallery) photoGallery.innerHTML=photos.length?photos.map((src,i)=>'<img src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
   if(selectedType==='Wedding & Engagement'){
    packages.innerHTML='<div class="quote-packages"><div class="quote-package"><h3>Best Wedding</h3><strong>₹28,000</strong><p>35-page album · 300 photos · mini album & calendar · 2-hour 4K video · 2 pen drives</p></div><div class="quote-package"><h3>Premium Wedding</h3><strong>₹42,000</strong><p>Best package plus candid photography, cinematography, 2 reels and 1 trailer</p></div></div>';
   }else{packages.innerHTML='';}
