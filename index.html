@@ -102,7 +102,7 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
 <article class="card"><img src="https://cdn0.weddingwire.in/article/3579/original/1920/jpg/79753-maharashtrian-wedding-pune-dusk-photography-wedding-ceremony.jpeg" alt="Maharashtrian wedding shoot"><div class="card-copy"><h3>Wedding Shoot</h3><p>Beautiful memories of your special day.</p><div class="card-price">₹18,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Wedding & Engagement')">BOOK THIS SHOOT →</button></div></article>
 <article class="card"><img src="https://cdn.venuelook.com/uploads/vendoralbums/album_9521/photo_9521_171826263843254.jpg" alt="Pre-wedding couple shoot"><div class="card-copy"><h3>Pre-Wedding Shoot</h3><p>Creative couple and romantic portraits.</p><div class="card-price">₹8,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Pre-Wedding & Couple')">BOOK THIS SHOOT →</button></div></article>
 <article class="card"><img src="https://vaishaliharip.com/wp-content/uploads/2021/11/VHP7825-1-web.jpg" alt="Pre-birthday child shoot"><div class="card-copy"><h3>Pre-Birthday Shoot</h3><p>Little smiles and happy birthday memories.</p><div class="card-price">₹3,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Baby & Birthday')">BOOK THIS SHOOT →</button></div></article>
-<article class="card"><img src="https://i.pinimg.com/originals/fc/d9/d0/fcd9d05fc93fd9761e3012cace9070ea.jpg" alt="Maternity and baby photoshoot"><div class="card-copy"><h3>Maternity &amp; Babyshoot</h3><p>Celebrate motherhood and precious little moments.</p><div class="card-price">₹3,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Maternity & Family')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://cdn0.weddingwire.in/article/3579/original/1920/jpg/79753-maharashtrian-wedding-pune-dusk-photography-wedding-ceremony.jpeg" alt="Maharashtrian engagement ceremony"><div class="card-copy"><h3>Engagement Shoot</h3><p>Capture your ring ceremony and special moments.</p><div class="card-price">₹8,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Engagement')">BOOK THIS SHOOT →</button></div></article>
 <article class="card"><img src="https://i.pinimg.com/originals/fc/d9/d0/fcd9d05fc93fd9761e3012cace9070ea.jpg" alt="Maharashtrian Dohale Jevan baby shower"><div class="card-copy"><h3>Baby Shower</h3><p>Celebrate Dohale Jevan and the journey to motherhood.</p><div class="card-price">₹5,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Baby Shower')">BOOK THIS SHOOT →</button></div></article>
 <article class="card"><img src="https://cdn.venuelook.com/uploads/vendoralbums/album_9521/photo_9521_171826263843254.jpg" alt="Maharashtrian traditional model portfolio"><div class="card-copy"><h3>Model Shoot</h3><p>Traditional, fashion and personal portfolios.</p><div class="card-price">₹2,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Model Portfolio')">BOOK THIS SHOOT →</button></div></article>
 </div>
@@ -169,6 +169,7 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
  const featureMap={
  'Wedding & Engagement':['Wedding day photography coverage','300 edited photos and album options','Family and candid moments','Video and premium add-ons available'],
  'Pre-Wedding & Couple':['Shoot planning and location guidance','Couple portraits and candid moments','Edited high-resolution photos','Digital delivery'],
+'Engagement':['Ring ceremony and couple coverage','Candid family and guest moments','Edited high-resolution photos','Digital delivery'],
  'Baby & Birthday':['Baby or birthday event coverage','Family and candid moments','Edited photos','Digital delivery'],
  'Maternity & Family':['Maternity and family portraits','Pose and location guidance','Edited high-resolution photos','Digital delivery'],
  'Baby Shower':['Baby shower celebration coverage','Mom-to-be and family portraits','Decor and candid moments','Edited photos and digital delivery'],
@@ -283,6 +284,7 @@ const qpData={
 const quoteBudgets={
 'Wedding & Engagement':[{v:'₹28,000 – Best Wedding Package',t:'Best Wedding · ₹28,000'},{v:'₹42,000 – Premium Wedding Package',t:'Premium Wedding · ₹42,000'},{v:'Custom budget',t:'I have my own budget'}],
 'Pre-Wedding & Couple':[{v:'₹8,000 – ₹15,000',t:'₹8,000 – ₹15,000'},{v:'₹15,000 – ₹30,000',t:'₹15,000 – ₹30,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Engagement':[{v:'₹8,000 – ₹15,000',t:'₹8,000 – ₹15,000'},{v:'₹15,000 – ₹30,000',t:'₹15,000 – ₹30,000'},{v:'Custom budget',t:'I have my own budget'}],
 'Baby & Birthday':[{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
 'Maternity & Family':[{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
 'Baby Shower':[{v:'₹5,000 – ₹8,000',t:'₹5,000 – ₹8,000'},{v:'₹8,000 – ₹15,000',t:'₹8,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
@@ -294,7 +296,7 @@ const quoteBudgets={
 };
 function choose(v){
  window.currentQuoteType=v;
- const displayNames={'Wedding & Engagement':'Wedding','Pre-Wedding & Couple':'Pre Wedding','Baby & Birthday':'Pre Birthday Shoot','Maternity & Family':'Maternity and Babyshoot'};\n document.getElementById('quoteTitle').textContent=displayNames[v]||v;
+ const displayNames={'Wedding & Engagement':'Wedding','Pre-Wedding & Couple':'Pre Wedding','Baby & Birthday':'Pre Birthday Shoot','Maternity & Family':'Maternity and Babyshoot','Engagement':'Engagement Shoot'};\n document.getElementById('quoteTitle').textContent=displayNames[v]||v;
  document.getElementById('quoteIntro').textContent='Choose a package budget that works for you.';
  const photoSets={
   'Pre-Wedding & Couple':['pre-wedding-01.webp','pre-wedding-02.webp','pre-wedding-03.webp','pre-wedding-04.webp','pre-wedding-05.webp'],
