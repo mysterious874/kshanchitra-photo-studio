@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b3a">
+<title>क्षणचित्र Camera &amp; Films</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#173b3a;--teal:#1d5b58;--cream:#fffaf1;--peach:#f3d5c2;--orange:#c66b45;--muted:#687572;--line:#e9e2d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,92%);margin:auto}
+.topline{background:var(--ink);color:white;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:.08em}
+header{background:var(--cream);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;flex:none;filter:drop-shadow(0 2px 3px rgba(23,59,58,.13))}.brand-name{font-family:'Hind',sans-serif;font-size:29px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:.015em}.brand-sub{font-size:9px;font-weight:800;letter-spacing:.15em;color:var(--orange);margin-top:4px}.navlinks{display:flex;gap:24px;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--orange)}.button{display:inline-block;background:var(--orange);color:white;padding:12px 18px;border:0;border-radius:4px;font-size:12px;font-weight:800;cursor:pointer}.button:hover{background:var(--ink)}
+.hero{padding:48px 0;background:#f5eee4}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.eyebrow{color:var(--orange);font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.12;margin:12px 0;font-weight:800;letter-spacing:-.04em}.hero h1 span{color:var(--orange)}.hero p{font-size:15px;color:var(--muted);max-width:490px;margin:0 0 22px}.hero-photo{height:330px;border-radius:5px;overflow:hidden}.hero-photo img{width:100%;height:100%;object-fit:cover}.small-note{font-size:11px;color:var(--muted);margin-top:14px}
+section{padding:58px 0}.section-title{margin-bottom:25px}.section-title h2{font-size:30px;margin:6px 0;font-weight:800}.section-title p{font-size:13px;color:var(--muted);margin:0}
+.services{background:var(--cream)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{display:flex;min-height:145px;background:white;border:1px solid var(--line);border-radius:4px;overflow:hidden}.card img{width:38%;object-fit:cover}.card-copy{padding:16px;display:flex;flex-direction:column;justify-content:center}.card h3{font-size:17px;margin:0 0 5px}.card p{font-size:11px;color:var(--muted);margin:0 0 9px}.card-price{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 8px}.card-price span{font-size:10px;font-weight:600;color:var(--muted)}.card-copy{align-items:flex-start}.card button{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;width:auto;min-height:40px;margin-top:5px;padding:0 16px;background:var(--teal);border:1px solid var(--teal);border-radius:5px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.035em;text-align:center;white-space:nowrap;cursor:pointer;box-shadow:0 2px 5px rgba(23,59,58,.14);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}.card button:hover{background:var(--ink);border-color:var(--ink);box-shadow:0 4px 10px rgba(23,59,58,.2);transform:translateY(-1px)}.card button:active{transform:translateY(0);box-shadow:none}
+.about{background:#f5eee4}.about-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.about img{width:100%;height:270px;object-fit:cover;border-radius:4px}.about h2{font-size:30px;margin:7px 0 12px}.about p{font-size:13px;color:var(--muted)}
+.pricing{background:var(--cream)}.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price-card{background:white;border:1px solid var(--line);padding:19px;border-radius:4px}.price-card small{color:var(--orange);font-size:9px;font-weight:800;letter-spacing:.12em}.price-card h3{font-size:15px;min-height:38px;margin:9px 0}.amount{font-size:25px;font-weight:800}.amount span{font-size:10px;font-weight:500;color:var(--muted)}
+.gallery{background:#f5eee4}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery-grid img{width:100%;height:190px;object-fit:cover;border-radius:4px}
+.booking{background:var(--ink);color:white}.booking-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:35px}.booking h2{font-size:31px;margin:7px 0 12px}.booking-copy p{font-size:13px;color:#d4dfd9}.form{background:white;color:var(--ink);padding:22px;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:12px;background:#fff}.field textarea{min-height:70px}.form .button{grid-column:1/-1}.form-note{grid-column:1/-1;color:var(--muted);font-size:10px;margin:0}
+.history-box{margin-top:22px;padding:16px;background:#fffaf1;color:var(--ink);border-radius:4px}.history-box h3{font-size:16px;margin:0 0 5px}.history-box p{font-size:11px;color:var(--muted);margin:0 0 10px}.history-search{display:flex;gap:7px;flex-wrap:wrap}.history-search input{flex:1;min-width:130px;padding:10px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:12px}.history-search .button{padding:10px;font-size:10px}.history-results{margin-top:10px;font-size:12px;color:var(--ink)}.history-item{padding:10px 0;border-top:1px solid var(--line)}.history-item strong{display:block}.history-item small{color:var(--muted)}footer{background:#102c2b;color:white;padding:24px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot small{color:#d0dbd5;font-size:11px}
+@media(max-width:720px){.navlinks{display:none}.hero-grid,.about-inner,.booking-layout{grid-template-columns:1fr}.hero{padding:35px 0}.hero-photo{height:245px}.prices{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:130px}}
+@media(max-width:480px){.brand-name{font-size:24px}.cards{gap:9px}.card{display:block;min-height:0}.card img{width:100%;height:105px;display:block}.card-copy{padding:11px}.card h3{font-size:14px}.card p{font-size:10px;line-height:1.4}.card button{min-height:38px;padding:0 12px;font-size:10px;letter-spacing:0}.section-title h2{font-size:26px}.prices{gap:8px}.price-card{padding:14px}.price-card h3{font-size:13px}.amount{font-size:22px}.gallery-grid{gap:7px}.gallery-grid img{height:105px}.form{padding:15px;gap:9px}}
+
+.admin-panel{display:none;min-height:70vh;padding:44px 0;background:#f5eee4}.admin-wrap{width:min(1080px,92%);margin:auto}.admin-box{background:white;border:1px solid var(--line);padding:22px;border-radius:5px}.admin-login{display:flex;gap:10px;max-width:520px}.admin-login input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:4px}.admin-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px}.admin-table th,.admin-table td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.admin-table th{color:var(--muted);font-size:10px;text-transform:uppercase}.admin-table select{padding:7px;border:1px solid var(--line);border-radius:4px}.admin-message{font-size:12px;color:var(--muted);margin-top:12px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.admin-top h2{margin:0}.admin-home{font-size:12px;color:var(--orange);font-weight:800}
+body.admin-mode main,body.admin-mode footer{display:none}body.admin-mode .admin-panel{display:block}
+@media(max-width:700px){.admin-login{flex-direction:column}.admin-table{display:block;overflow-x:auto;white-space:nowrap}.admin-box{padding:14px}}
+
+#quoteModal{display:none;position:fixed;inset:0;z-index:9999;background:#102c2bdc;padding:18px;overflow:auto;align-items:center;justify-content:center}
+#quoteModal.open{display:flex}.quote-box{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:7px;padding:22px;position:relative}
+.quote-close{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:26px;cursor:pointer;color:var(--ink)}
+.quote-box h2{font-size:25px;margin:4px 35px 5px 0}.quote-box .quote-intro{font-size:12px;color:var(--muted);margin:0 0 15px}
+.quote-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.quote-feature{background:white;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:12px}
+.quote-feature:before{content:'✓ ';color:var(--orange);font-weight:800}
+.quote-packages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.quote-package{background:white;border:1px solid var(--line);border-radius:4px;padding:13px}
+.quote-package h3{font-size:14px;margin:0 0 4px}.quote-package strong{font-size:20px}.quote-package p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.quote-label{font-size:11px;font-weight:800;display:block;margin:12px 0 5px}
+#quoteBudget{width:100%;padding:11px;border:1px solid var(--line);border-radius:4px;background:white;font:inherit;font-size:13px}
+.quote-disclaimer{font-size:10px;color:var(--muted);margin:10px 0}
+@media(max-width:480px){.quote-box{padding:17px}.quote-list{grid-template-columns:1fr}.quote-packages{grid-template-columns:1fr}}
+
+.quote-box{width:min(520px,100%);padding:20px}.quote-box h2{font-size:22px}
+.quote-list{display:block;margin:10px 0 14px}.quote-feature{border:0;background:transparent;padding:4px 0;font-size:12px}
+.quote-packages{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.quote-package{padding:11px}.quote-package p{line-height:1.45}
+ .studio-address{margin-top:24px;padding:18px 20px;background:rgba(243,213,194,.35);border:1px solid var(--line);border-radius:14px}.studio-address .eyebrow{margin-bottom:8px}.studio-address p{margin:0 0 10px;line-height:1.7}.studio-address a{color:var(--teal);font-weight:800;font-size:12px;letter-spacing:.08em;text-decoration:none}.studio-address a:hover{text-decoration:underline}
+/* Separate menu pages */
+body[data-page="home"] #about,body[data-page="home"] #photographers,body[data-page="home"] #branches{display:none!important}
+body[data-page="about"] main>section:not(#about),body[data-page="photographers"] main>section:not(#photographers),body[data-page="branches"] main>section:not(#branches),body[data-page="contact"] main>section:not(#booking){display:none!important}
+body[data-page="about"] #adminPanel,body[data-page="photographers"] #adminPanel,body[data-page="branches"] #adminPanel,body[data-page="contact"] #adminPanel{display:none!important}
+body[data-page="contact"] .quote-modal,body[data-page="contact"] #quoteModal{display:none!important}
+body[data-page="about"] main,body[data-page="photographers"] main,body[data-page="branches"] main,body[data-page="contact"] main{min-height:65vh}
+</style>
+<style>
+#booking.enquiry-open{display:block!important;position:fixed!important;inset:0!important;z-index:10000!important;overflow-y:auto!important;background:rgba(12,27,26,.72)!important;padding:22px 14px!important;overscroll-behavior:contain}
+#booking.enquiry-open .booking-layout{display:block!important;position:relative;max-width:650px;margin:3vh auto;background:var(--cream,#fffaf1);border-radius:14px;padding:34px 26px 26px;box-shadow:0 20px 70px rgba(0,0,0,.25);max-height:calc(94vh - 10px);overflow-y:auto;gap:24px}
+.enquiry-popup-close{position:absolute;right:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:#f3d5c2;color:#173b3a;font-size:27px;line-height:1;cursor:pointer;z-index:2}
+#booking.enquiry-open .form{width:100%}
+@media(max-width:680px){#booking.enquiry-open{padding:10px!important}#booking.enquiry-open .booking-layout{display:block;margin:0 auto;max-height:calc(100dvh - 20px);padding:54px 18px 22px}#booking.enquiry-open .form{width:100%}}
+
+.header-menu-wrap{position:relative;display:flex;align-items:center;margin-left:auto}
+.menu-toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 2px 8px rgba(23,59,58,.08)}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:3px;background:var(--teal)}
+.site-menu{position:absolute;right:0;top:calc(100% + 12px);width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 35px rgba(23,59,58,.18);z-index:10001}
+.site-menu[hidden]{display:none}
+.site-menu a{display:block;padding:12px 13px;border-radius:6px;color:var(--ink);font-size:13px;font-weight:700}
+.site-menu a:hover{background:#f5eee4;color:var(--orange)}
+.enquiry-popup-close{display:none}
+#booking.enquiry-open .enquiry-popup-close{display:block}
+@media(max-width:720px){.nav{gap:10px}.header-menu-wrap{margin-left:auto}.menu-toggle{width:42px;height:42px}}
+</style></head>
+<body data-page="about">
+<div class="topline">PHOTOGRAPHY FOR WEDDINGS · PORTRAITS · FAMILY · EVENTS</div>
+<header><div class="wrap nav">
+<a class="brand" href="/" aria-label="क्षणचित्र Camera & Films">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Kshanchitra camera aperture logo"><defs><linearGradient id="lensGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d7770"/><stop offset="1" stop-color="#173b3a"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="#f3d5c2"/><circle cx="50" cy="50" r="43" fill="#173b3a"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fffaf1" stroke-width="1.6" opacity=".8"/><path d="M17 38h14l7-10h25l7 10h13a7 7 0 0 1 7 7v27a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8V45a7 7 0 0 1 7-7z" fill="#fffaf1"/><path d="M39 28l4-6h14l5 6" fill="#f3d5c2"/><circle cx="54" cy="56" r="19" fill="url(#lensGlow)" stroke="#c66b45" stroke-width="2.5"/><circle cx="54" cy="56" r="14" fill="#fffaf1"/><path d="M54 42a14 14 0 0 1 12 7L54 56zM67 53a14 14 0 0 1-3 13L54 56zM59 69a14 14 0 0 1-15-3l10-10zM40 64a14 14 0 0 1 0-16l14 8zM44 45a14 14 0 0 1 10-3v14z" fill="#c66b45"/><circle cx="54" cy="56" r="4" fill="#173b3a"/><circle cx="77" cy="46" r="3" fill="#c66b45"/><path d="M23 67h7" stroke="#1d5b58" stroke-width="2" stroke-linecap="round"/></svg>
+<span><span class="brand-name">क्षणचित्र</span><span class="brand-sub">CAMERA &amp; FILMS</span></span></a>
+<nav class="navlinks"><a href="/#services">Services</a><a href="/about.html">About</a><a href="/#pricing">Packages</a><a href="/#gallery">Gallery</a></nav>
+<div class="header-menu-wrap">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+<div class="site-menu" id="siteMenu" hidden>
+<a href="/about.html">About Us</a><a href="/contact.html">Contact</a><a href="/photographers.html">Photographers</a><a href="/branches.html">Our Branch</a>
+</div></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Kshanchitra Photography Studio</div><h1>Your moments.<br><span>Our camera.</span><br>Memories forever.</h1><p>Beautiful photography for life's special moments. Weddings, portraits, family celebrations and more — captured with care.</p><a class="button" href="/contact.html">BOOK YOUR PHOTOSHOOT ↗</a><div class="small-note">Serving Nashik, Jalgaon, Dhule and nearby areas.</div></div><div class="hero-photo"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85" alt="Wedding couple photoshoot"></div></div></section>
+<section class="services" id="services"><div class="wrap"><div class="section-title"><div class="eyebrow">OUR SERVICES</div><h2>What would you like to capture?</h2><p>Choose a photoshoot category and send us your requirements.</p></div><div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Wedding photography"><div class="card-copy"><h3>Wedding & Engagement</h3><p>Beautiful memories of your special day.</p><div class="card-price">₹18,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Wedding & Engagement')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Pre wedding photography"><div class="card-copy"><h3>Pre-Wedding & Couple</h3><p>Creative couple and romantic portraits.</p><div class="card-price">₹8,000 <span>onwards</span></div><button onclick="kshanchitraChoose('Pre-Wedding & Couple')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" alt="Baby photography"><div class="card-copy"><h3>Baby & Birthday</h3><p>Little smiles and happy celebrations.</p><div class="card-price">₹3,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Baby & Birthday')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" alt="Family photography"><div class="card-copy"><h3>Maternity & Family</h3><p>Warm portraits with your loved ones.</p><div class="card-price">₹3,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Maternity & Family')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Model portfolio"><div class="card-copy"><h3>Model Portfolio</h3><p>Fashion, traditional and personal shoots.</p><div class="card-price">₹2,500 <span>onwards</span></div><button onclick="kshanchitraChoose('Model Portfolio')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80" alt="Event photography"><div class="card-copy"><h3>Events & Functions</h3><p>Special moments from every occasion.</p><div class="card-price">Custom <span>quote</span></div><button onclick="kshanchitraChoose('Events & Functions')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80" alt="Food photography"><div class="card-copy"><h3>Product & Food</h3><p>Professional images for products and brands.</p><div class="card-price">Custom <span>quote</span></div><button onclick="kshanchitraChoose('Product & Food')">BOOK THIS SHOOT →</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80" alt="Real estate photography"><div class="card-copy"><h3>Real Estate & Drone</h3><p>Property, interiors and aerial photography.</p><div class="card-price">Custom <span>quote</span></div><button onclick="kshanchitraChoose('Real Estate & Drone')">BOOK THIS SHOOT →</button></div></article>
+</div></div></section>
+<section class="about" id="about"><div class="wrap about-inner"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80" alt="Photographer holding a camera"><div><div class="eyebrow">ABOUT US</div><h2>Photography that feels like you.</h2><p>We make photoshoots comfortable, simple and personal. Tell us what you have in mind, and we'll help plan the shoot around your occasion, style and budget.</p><p>From a family portrait to a wedding celebration, every moment deserves to be remembered.</p><div class="studio-address"><div class="eyebrow">VISIT OUR STUDIO</div><p><strong>Shop No. 5027, 5th Floor, Roongta Shopping Hub</strong><br>Near Mumbai–Agra Highway, Nashik, Maharashtra – 422009</p><a href="https://www.google.com/maps/search/?api=1&query=Roongta+Shopping+Hub+Nashik+422009" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></div></div></div></section>
+<section class="about" id="photographers"><div class="wrap about-inner"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Professional camera used for photography"><div><div class="eyebrow">OUR PHOTOGRAPHER</div><h2>Behind every frame is a story.</h2><p>At क्षणचित्र Camera &amp; Films, we focus on capturing genuine emotions and meaningful moments. Our photographer works with you to plan a comfortable shoot that matches your occasion, style and vision.</p><p>Get in touch to discuss your photoshoot and availability.</p><a class="button" href="/contact.html">CONTACT THE STUDIO</a></div></div></section>
+<section class="services" id="branches"><div class="wrap"><div class="section-title"><div class="eyebrow">OUR BRANCH</div><h2>Serving you across nearby cities.</h2><p>We currently provide photography services in these areas. Please contact us to confirm availability at your location.</p></div><div class="cards"><article class="card"><div class="card-copy"><h3>Nashik</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Jalgaon</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Dhule</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Nearby Areas</h3><p>Ask us about availability in your city or town.</p></div></article></div></div></section>
+<section class="pricing" id="pricing"><div class="wrap"><div class="section-title"><div class="eyebrow">STARTING PACKAGES</div><h2>Clear and simple pricing.</h2><p>Final price may vary depending on location, duration and shoot requirements.</p></div><div class="prices">
+<div class="price-card"><small>PORTRAITS</small><h3>Portrait / Portfolio</h3><div class="amount">₹2,500 <span>onwards</span></div></div>
+<div class="price-card"><small>FAMILY</small><h3>Maternity / Family</h3><div class="amount">₹3,500 <span>onwards</span></div></div>
+<div class="price-card"><small>COUPLES</small><h3>Pre-Wedding</h3><div class="amount">₹8,000 <span>onwards</span></div></div>
+<div class="price-card"><small>CELEBRATIONS</small><h3>Wedding Photography</h3><div class="amount">₹18,000 <span>onwards</span></div></div>
+</div></div></section>
+<section class="gallery" id="gallery"><div class="wrap"><div class="section-title"><div class="eyebrow">GALLERY</div><h2>A few moments we love.</h2><p>Sample photos are displayed for now. Your studio's original work can replace these anytime.</p></div><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80" alt="Wedding couple"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Portrait"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" alt="Family portrait"></div></div></section>
+<section class="booking" id="booking"><div class="wrap booking-layout"><button class="enquiry-popup-close" type="button" onclick="window.kshanchitraCloseEnquiry()" aria-label="Close enquiry">×</button><form class="form" id="bookingForm">
+<div class="field"><label for="name">Your Name *</label><input id="name" name="Name" required placeholder="Enter your name"></div>
+<div class="field"><label for="phone">Phone Number *</label><input id="phone" name="Phone" required type="tel" placeholder="Your contact number"></div>
+<div class="field"><label for="shoot">Photoshoot Type *</label><select id="shoot" name="Shoot Type" required><option value="">Select category</option><option>Wedding & Engagement</option><option>Pre-Wedding & Couple</option><option>Baby & Birthday</option><option>Maternity & Family</option><option>Model Portfolio</option><option>Events & Functions</option><option>Product & Food</option><option>Real Estate & Drone</option><option>Other</option></select></div>
+<div class="field"><label for="date">Preferred Date</label><input id="date" name="Date" type="date"></div>
+<div class="field"><label for="city">City *</label><select id="city" name="City" required><option value="">Select city</option><option>Nashik</option><option>Jalgaon</option><option>Dhule</option><option>Other</option></select></div>
+<div class="field"><label for="area">Area / Locality</label><input id="area" name="Area" placeholder="Your area"></div>
+<div class="field full"><label for="location">Full Shoot Location</label><input id="location" name="Location" placeholder="Venue or full address"></div>
+<div class="field"><label for="budget">Your Budget</label><select id="budget" name="Budget"><option value="">Select budget</option><option>Below ₹3,000</option><option>₹3,000 – ₹7,000</option><option>₹7,000 – ₹15,000</option><option>₹15,000 – ₹30,000</option><option>₹30,000+</option><option>Need a suggestion</option></select></div>
+<div class="field"><label for="notes">Other Details</label><input id="notes" name="Details" placeholder="Any special requirements"></div>
+<button class="button" type="submit">SUBMIT ENQUIRY</button><p class="form-note">Your enquiry is submitted directly to the studio. The photographer will contact you on your phone number.</p>
+</form></div></section>
+
+<div id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+ <div class="quote-box">
+  <button class="quote-close" type="button" onclick="kshanchitraCloseQuote()" aria-label="Close">×</button>
+  <div class="eyebrow">YOUR PHOTOSHOOT PLAN</div><h2 id="quoteTitle">A plan made for your moments</h2>
+  <p class="quote-intro" id="quoteIntro">Suggested facilities included in your shoot.</p>
+  <div id="quotePackageArea"></div>
+  <div class="quote-list" id="quoteFeatures"></div>
+  <label class="quote-label" for="quoteBudget">Select your budget</label>
+  <select id="quoteBudget"></select>
+  <div id="customBudgetWrap" style="display:none"><label class="quote-label" for="customBudget">Enter your budget (₹)</label><input id="customBudget" type="number" min="1" placeholder="Enter amount" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:4px;font:inherit"></div>
+  <p class="quote-disclaimer">Choose a suggested package or enter the budget you have in mind. Final details will be confirmed by the studio.</p>
+  <button class="button" style="width:100%" type="button" onclick="kshanchitraConfirmQuote()">CONTINUE TO ENQUIRY</button>
+ </div>
+</div>
+</main>
+<section class="admin-panel" id="adminPanel"><div class="admin-wrap">
+<div class="admin-top"><div><div class="eyebrow">STUDIO DASHBOARD</div><h2>Booking enquiries</h2></div><a class="admin-home" href="#home" onclick="location.hash='home'">← Back to website</a></div>
+<div class="admin-box">
+<div id="adminLogin"><p>Enter the private studio dashboard key to view customer enquiries.</p><div class="admin-login"><input id="adminKey" type="password" autocomplete="current-password" placeholder="Studio dashboard key"><button class="button" id="adminLoginBtn" type="button">OPEN DASHBOARD</button></div></div>
+<div id="adminContent" hidden><div class="admin-top"><strong id="enquiryCount">Enquiries</strong><button class="button" id="refreshEnquiries" type="button">REFRESH</button></div><div id="enquiryTable"></div></div>
+<p class="admin-message" id="adminMessage" role="status"></p>
+</div></div></section>
+<footer><div class="wrap foot"><div class="brand"><span class="brand-name" style="color:white">क्षणचित्र</span><span class="brand-sub">PHOTOGRAPHY STUDIO</span></div><small>© <span id="year"></span> Kshanchitra Photography Studio · Capturing moments that matter. &nbsp; <a href="#admin" style="color:#f3d5c2;font-weight:700">Studio Login</a></small></div></footer>
+<script>
+(function(){
+ const toggle=document.getElementById('menuToggle'),menu=document.getElementById('siteMenu');
+ if(toggle&&menu){
+  toggle.addEventListener('click',function(e){e.stopPropagation();const open=menu.hidden;menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;toggle.setAttribute('aria-expanded','false');}));
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});
+ }
+})();
+</script>
+<script>
+(function(){
+ const featureMap={
+ 'Wedding & Engagement':['Wedding day photography coverage','300 edited photos and album options','Family and candid moments','Video and premium add-ons available'],
+ 'Pre-Wedding & Couple':['Shoot planning and location guidance','Couple portraits and candid moments','Edited high-resolution photos','Digital delivery'],
+ 'Baby & Birthday':['Baby or birthday event coverage','Family and candid moments','Edited photos','Digital delivery'],
+ 'Maternity & Family':['Maternity and family portraits','Pose and location guidance','Edited high-resolution photos','Digital delivery'],
+ 'Model Portfolio':['Portfolio planning and pose guidance','Professional lighting and portraits','Retouched selected photos','Digital delivery'],
+ 'Events & Functions':['Coverage of key event moments','Candid guest photography','Edited photos','Digital delivery'],
+ 'Product & Food':['Product and food photography','Lighting and background setup','Edited high-resolution images','Digital delivery'],
+ 'Real Estate & Drone':['Interior and exterior coverage','Wide-angle property photos','Edited images','Drone shots subject to permissions'],
+ 'Other':['Shoot planning and consultation','Professional photography','Edited selected photos','Digital delivery']
+ };
+ const budgetMap={
+ 'Wedding & Engagement':['₹28,000 – Best Wedding Package','₹42,000 – Premium Wedding Package','Custom budget'],
+ 'Pre-Wedding & Couple':['₹8,000 – ₹15,000','₹15,000 – ₹30,000','Custom budget'],
+ 'Baby & Birthday':['₹3,500 – ₹7,000','₹7,000 – ₹15,000','Custom budget'],
+ 'Maternity & Family':['₹3,500 – ₹7,000','₹7,000 – ₹15,000','Custom budget'],
+ 'Model Portfolio':['₹2,500 – ₹3,500','₹3,500 – ₹7,000','Custom budget'],
+ 'Events & Functions':['₹7,000 – ₹15,000','₹15,000 – ₹30,000','₹30,000+','Custom budget'],
+ 'Product & Food':['₹3,500 – ₹7,000','₹7,000 – ₹15,000','Custom budget'],
+ 'Real Estate & Drone':['₹7,000 – ₹15,000','₹15,000 – ₹30,000','₹30,000+','Custom budget'],
+ 'Other':['Need a suggestion','Custom budget']
+ };
+ let selectedType='Other';
+ window.kshanchitraChoose=function(type){
+  selectedType=type||'Other';
+  const modal=document.getElementById('quoteModal'),title=document.getElementById('quoteTitle'),intro=document.getElementById('quoteIntro'),packages=document.getElementById('quotePackageArea'),features=document.getElementById('quoteFeatures'),select=document.getElementById('quoteBudget'),customWrap=document.getElementById('customBudgetWrap'),custom=document.getElementById('customBudget');
+  if(!modal||!title||!select||!features){document.getElementById('shoot').value=selectedType;document.getElementById('booking').scrollIntoView({behavior:'smooth'});return;}
+  title.textContent=selectedType;intro.textContent='Choose a package budget that works for you.';
+  if(selectedType==='Wedding & Engagement'){
+   packages.innerHTML='<div class="quote-packages"><div class="quote-package"><h3>Best Wedding</h3><strong>₹28,000</strong><p>35-page album · 300 photos · mini album & calendar · 2-hour 4K video · 2 pen drives</p></div><div class="quote-package"><h3>Premium Wedding</h3><strong>₹42,000</strong><p>Best package plus candid photography, cinematography, 2 reels and 1 trailer</p></div></div>';
+  }else{packages.innerHTML='';}
+  const featuresList=featureMap[selectedType]||featureMap.Other;
+  features.replaceChildren();
+  featuresList.forEach(value=>{const item=document.createElement('div');item.className='quote-feature';item.textContent=value;features.appendChild(item);});
+  select.replaceChildren();
+  (budgetMap[selectedType]||budgetMap.Other).forEach((value,i)=>{const opt=document.createElement('option');opt.value=value;opt.textContent=value==='Custom budget'?'I have my own budget':value==='Need a suggestion'?'Suggest a suitable package':value;select.appendChild(opt);if(i===0)opt.selected=true;});
+  customWrap.style.display='none';custom.value='';
+  select.onchange=()=>{customWrap.style.display=select.value==='Custom budget'?'block':'none';};
+  modal.classList.add('open');document.body.style.overflow='hidden';
+ };
+ window.kshanchitraCloseQuote=function(){const modal=document.getElementById('quoteModal');if(modal)modal.classList.remove('open');document.body.style.overflow='';};
+ window.kshanchitraConfirmQuote=function(){
+  const select=document.getElementById('quoteBudget');let budget=select.value;
+  if(budget==='Custom budget'){const amount=Number(document.getElementById('customBudget').value);if(!amount||amount<1){document.getElementById('customBudget').focus();alert('Please enter your budget.');return;}budget='₹'+amount.toLocaleString('en-IN')+' (Customer budget)';}
+  const shoot=document.getElementById('shoot'),mainBudget=document.getElementById('budget');
+  if(!shoot||!mainBudget)return;
+  shoot.value=selectedType;
+  if(!Array.from(mainBudget.options).some(o=>o.value===budget)){const opt=document.createElement('option');opt.value=budget;opt.textContent=budget;mainBudget.appendChild(opt);}
+  mainBudget.value=budget;window.kshanchitraCloseQuote();const enquiry=document.getElementById('booking');enquiry.classList.add('enquiry-open');document.body.style.overflow='hidden';const firstField=document.getElementById('name');if(firstField)firstField.focus({preventScroll:true});
+ };
+})();
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://wcviqgxrpsgywpxrymxi.supabase.co','sb_publishable_wXDNcf7nw-6S1-_VSRtp-Q_SB45ldnk');
+
+
+
+
+const qpData={
+'Wedding & Engagement':['Wedding day photography coverage','300 edited photos and album options','Family and candid moments','Video and premium add-ons available'],
+'Pre-Wedding & Couple':['Shoot planning and location guidance','Couple portraits and candid moments','Edited high-resolution photos','Digital delivery'],
+'Baby & Birthday':['Baby or birthday event coverage','Family and candid moments','Edited photos','Digital delivery'],
+'Maternity & Family':['Maternity and family portraits','Pose and location guidance','Edited high-resolution photos','Digital delivery'],
+'Model Portfolio':['Portfolio planning and pose guidance','Professional lighting and portraits','Retouched selected photos','Digital delivery'],
+'Events & Functions':['Coverage of key event moments','Candid guest photography','Edited photos','Digital delivery'],
+'Product & Food':['Product and food photography','Lighting and background setup','Edited high-resolution images','Digital delivery'],
+'Real Estate & Drone':['Interior and exterior coverage','Wide-angle property photos','Edited images','Drone shots subject to permissions'],
+'Other':['Shoot planning and consultation','Professional photography','Edited selected photos','Digital delivery']
+};
+const quoteBudgets={
+'Wedding & Engagement':[{v:'₹28,000 – Best Wedding Package',t:'Best Wedding · ₹28,000'},{v:'₹42,000 – Premium Wedding Package',t:'Premium Wedding · ₹42,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Pre-Wedding & Couple':[{v:'₹8,000 – ₹15,000',t:'₹8,000 – ₹15,000'},{v:'₹15,000 – ₹30,000',t:'₹15,000 – ₹30,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Baby & Birthday':[{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Maternity & Family':[{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Model Portfolio':[{v:'₹2,500 – ₹3,500',t:'₹2,500 – ₹3,500'},{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Events & Functions':[{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'₹15,000 – ₹30,000',t:'₹15,000 – ₹30,000'},{v:'₹30,000+',t:'₹30,000+'},{v:'Custom budget',t:'I have my own budget'}],
+'Product & Food':[{v:'₹3,500 – ₹7,000',t:'₹3,500 – ₹7,000'},{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'Custom budget',t:'I have my own budget'}],
+'Real Estate & Drone':[{v:'₹7,000 – ₹15,000',t:'₹7,000 – ₹15,000'},{v:'₹15,000 – ₹30,000',t:'₹15,000 – ₹30,000'},{v:'₹30,000+',t:'₹30,000+'},{v:'Custom budget',t:'I have my own budget'}],
+'Other':[{v:'Need a suggestion',t:'Suggest a suitable package'},{v:'Custom budget',t:'I have my own budget'}]
+};
+function choose(v){
+ window.currentQuoteType=v;
+ document.getElementById('quoteTitle').textContent=v;
+ document.getElementById('quoteIntro').textContent='Choose a package budget that works for you.';
+ const packages=document.getElementById('quotePackageArea');
+ if(v==='Wedding & Engagement'){
+  packages.innerHTML='<div class="quote-packages"><div class="quote-package"><h3>Best Wedding</h3><strong>₹28,000</strong><p>35-page album · 300 photos · mini album & calendar · 2-hour 4K video · 2 pen drives</p></div><div class="quote-package"><h3>Premium Wedding</h3><strong>₹42,000</strong><p>Best package plus candid photography, cinematography, 2 reels and 1 trailer</p></div></div>';
+ }else{packages.innerHTML='';}
+ document.getElementById('quoteFeatures').innerHTML=(qpData[v]||qpData.Other).map(x=>'<div class="quote-feature">'+x+'</div>').join('');
+ const sel=document.getElementById('quoteBudget');sel.innerHTML='';
+ (quoteBudgets[v]||quoteBudgets.Other).forEach((o,i)=>{const opt=document.createElement('option');opt.value=o.v;opt.textContent=o.t;sel.appendChild(opt);if(i===0)opt.selected=true;});
+ document.getElementById('customBudgetWrap').style.display='none';
+ document.getElementById('customBudget').value='';
+ sel.onchange=()=>{document.getElementById('customBudgetWrap').style.display=sel.value==='Custom budget'?'block':'none';};
+ const modal=document.getElementById('quoteModal');modal.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeQuote(){document.getElementById('quoteModal').classList.remove('open');document.body.style.overflow='';}
+function confirmQuote(){
+ const type=window.currentQuoteType||'Other';
+ const sel=document.getElementById('quoteBudget');
+ let budget=sel.value;
+ if(budget==='Custom budget'){
+  const amount=Number(document.getElementById('customBudget').value);
+  if(!amount||amount<1){document.getElementById('customBudget').focus();alert('Please enter your budget.');return;}
+  budget='₹'+amount.toLocaleString('en-IN')+' (Customer budget)';
+ }
+ const mainBudget=document.getElementById('budget');
+ if(![...mainBudget.options].some(o=>o.value===budget)){const opt=document.createElement('option');opt.value=budget;opt.textContent=budget;mainBudget.appendChild(opt);}
+ document.getElementById('shoot').value=type;mainBudget.value=budget;
+ closeQuote();document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('year').textContent=new Date().getFullYear();
+const HISTORY_KEY='kshanchitra_customer_enquiries_v1';
+function getLocalHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){return []}}
+function saveLocalEnquiry(p){const rows=getLocalHistory();rows.unshift({...p,saved_at:new Date().toISOString()});localStorage.setItem(HISTORY_KEY,JSON.stringify(rows.slice(0,30)))}
+document.getElementById('historySearchBtn').addEventListener('click',()=>{
+ const phone=(document.getElementById('historyPhone').value||'').replace(/\D/g,'');
+ const box=document.getElementById('historyResults');
+ if(phone.length<10){box.textContent='Please enter the same 10-digit mobile number.';return;}
+ const rows=getLocalHistory().filter(r=>(r.phone||'').replace(/\D/g,'').slice(-10)===phone.slice(-10));
+ if(!rows.length){box.textContent='No previous enquiry found on this device for this number.';return;}
+ box.innerHTML=rows.map(r=>'<div class="history-item"><strong>'+esc(r.shoot_type)+' · '+esc(r.city)+'</strong><small>Submitted: '+new Date(r.saved_at).toLocaleString()+'</small><br>Preferred date: '+esc(r.preferred_date||'Not specified')+'<br>Budget: '+esc(r.budget||'Not specified')+'<br>Status: Saved on this device</div>').join('');
+});
+const form=document.getElementById('bookingForm');
+form.addEventListener('submit',async function(e){
+ e.preventDefault();
+ const cleanPhone=String(document.getElementById('phone').value||'').replace(/\\D/g,'');
+ if(cleanPhone.length!==10){alert('Please enter a valid 10-digit mobile number.');document.getElementById('phone').focus();return;}
+ const btn=form.querySelector('button[type="submit"]');
+ const original=btn.textContent;
+ const fd=new FormData(form);
+ const payload={
+  customer_name:String(fd.get('Name')||'').trim(),
+  phone:String(fd.get('Phone')||'').trim(),
+  shoot_type:String(fd.get('Shoot Type')||'').trim(),
+  preferred_date:fd.get('Date')||null,
+  city:String(fd.get('City')||'').trim(),
+  area:String(fd.get('Area')||'').trim()||null,
+  shoot_location:String(fd.get('Location')||'').trim()||null,
+  budget:String(fd.get('Budget')||'').trim()||null,
+  details:String(fd.get('Details')||'').trim()||null
+ };
+ const message=[
+  'नमस्कार! मला क्षणचित्रकडून '+payload.shoot_type+' फोटोशूटबद्दल माहिती हवी आहे.',
+  'माझं नाव '+payload.customer_name+' आहे आणि माझा मोबाईल क्रमांक '+payload.phone+' आहे.',
+  payload.preferred_date ? 'मला फोटोशूटसाठी '+payload.preferred_date+' ही तारीख योग्य आहे.' : '',
+  payload.city ? 'मी '+payload.city+(payload.area ? ', '+payload.area : '')+' येथे आहे.' : '',
+  payload.shoot_location ? 'फोटोशूटचे ठिकाण: '+payload.shoot_location+'.' : '',
+  payload.budget ? 'माझं अंदाजे बजेट '+payload.budget+' आहे.' : '',
+  payload.details ? 'मला आणखी सांगायचं आहे: '+payload.details : '',
+  'कृपया तुमची उपलब्धता आणि पुढील माहिती कळवाल का? धन्यवाद!'
+ ].filter(Boolean).join('\n');
+ const whatsappUrl='https://wa.me/918689972697?text='+encodeURIComponent(message);
+ let action=document.getElementById('whatsappSendAction');
+ if(action) action.remove();
+ btn.disabled=true; btn.textContent='चौकशी जतन होत आहे…';
+ try{
+  const {error}=await supabase.from('kshanchitra_enquiries').insert(payload);
+  if(error) throw error;
+  saveLocalEnquiry(payload);
+  form.reset();
+  action=document.createElement('div');
+  action.id='whatsappSendAction';
+  action.style.cssText='margin-top:14px;padding:14px;border:1px solid #1d5b58;border-radius:8px;text-align:center;background:#fffaf1';
+  const note=document.createElement('p');
+  note.textContent='तुमची चौकशी जतन झाली आहे. खालील बटण दाबून ती फोटोग्राफरला व्हॉट्सॲपवर पाठवा.';
+  note.style.cssText='margin:0 0 12px;color:#173b3a;font-size:14px;line-height:1.5';
+  const link=document.createElement('a');
+  link.href=whatsappUrl; link.target='_blank'; link.rel='noopener';
+  link.textContent='व्हॉट्सॲपवर चौकशी पाठवा';
+  link.style.cssText='display:block;padding:13px 16px;background:#1d5b58;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px';
+  action.append(note,link); btn.insertAdjacentElement('afterend',action);
+ }catch(err){
+  console.error('Enquiry save failed:',err);
+  alert('चौकशी जतन झाली नाही. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.');
+ }finally{btn.disabled=false;btn.textContent=original;}
+});
+const adminApi="https://wcviqgxrpsgywpxrymxi.supabase.co/functions/v1/kshanchitra-admin";
+function setAdminMessage(s){document.getElementById('adminMessage').textContent=s;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadEnquiries(){
+ const key=sessionStorage.getItem('kshanchitra_admin_key')||'';
+ setAdminMessage('Loading enquiries…');
+ const res=await fetch(adminApi,{headers:{'x-studio-admin-key':key}});
+ if(!res.ok) throw new Error(res.status===401?'Incorrect dashboard key.':'Could not load enquiries.');
+ const rows=await res.json();
+ document.getElementById('adminLogin').hidden=true;
+ document.getElementById('adminContent').hidden=false;
+ document.getElementById('enquiryCount').textContent=rows.length+' enquiries';
+ if(!rows.length){document.getElementById('enquiryTable').innerHTML='<p>No enquiries yet. New customer requests will appear here.</p>';setAdminMessage('');return;}
+ document.getElementById('enquiryTable').innerHTML='<table class="admin-table"><thead><tr><th>Customer</th><th>Shoot</th><th>Date / Location</th><th>Budget</th><th>Received</th><th>Status</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><strong>'+esc(r.customer_name)+'</strong><br><a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a></td><td>'+esc(r.shoot_type)+'</td><td>'+esc(r.preferred_date||'Not set')+'<br>'+esc([r.area,r.city,r.shoot_location].filter(Boolean).join(', '))+'</td><td>'+esc(r.budget||'Not specified')+'<br>'+esc(r.details||'')+'</td><td>'+esc(new Date(r.created_at).toLocaleString())+'</td><td><select data-id="'+esc(r.id)+'"><option value="new" '+(r.status==='new'?'selected':'')+'>New</option><option value="contacted" '+(r.status==='contacted'?'selected':'')+'>Contacted</option><option value="confirmed" '+(r.status==='confirmed'?'selected':'')+'>Confirmed</option><option value="closed" '+(r.status==='closed'?'selected':'')+'>Closed</option></select></td></tr>').join('')+'</tbody></table>';
+ document.querySelectorAll('.admin-table select').forEach(sel=>sel.addEventListener('change',async()=>{
+  const update=await fetch(adminApi,{method:'PATCH',headers:{'Content-Type':'application/json','x-studio-admin-key':key},body:JSON.stringify({id:sel.dataset.id,status:sel.value})});
+  if(!update.ok){setAdminMessage('Could not update status. Please refresh and try again.');return;}
+  setAdminMessage('Enquiry status updated.');
+ }));
+ setAdminMessage('');
+}
+document.getElementById('adminLoginBtn').addEventListener('click',async()=>{
+ const key=document.getElementById('adminKey').value.trim();if(!key){setAdminMessage('Enter your dashboard key.');return;}
+ sessionStorage.setItem('kshanchitra_admin_key',key);
+ try{await loadEnquiries();}catch(e){sessionStorage.removeItem('kshanchitra_admin_key');setAdminMessage(e.message);}
+});
+document.getElementById('refreshEnquiries').addEventListener('click',async()=>{try{await loadEnquiries();}catch(e){setAdminMessage(e.message);}});
+if(location.hash==='#admin'){document.body.classList.add('admin-mode');const key=sessionStorage.getItem('kshanchitra_admin_key');if(key){try{await loadEnquiries();}catch(e){sessionStorage.removeItem('kshanchitra_admin_key');setAdminMessage(e.message);}}}
+window.addEventListener('hashchange',()=>document.body.classList.toggle('admin-mode',location.hash==='#admin'));
+window.choose=choose;
+window.closeQuote=closeQuote;
+window.confirmQuote=confirmQuote;
+</script>
+<script>
+window.kshanchitraCloseEnquiry=function(){const el=document.getElementById('booking');if(el)el.classList.remove('enquiry-open');document.body.style.overflow='';};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.kshanchitraCloseEnquiry();});
+document.getElementById('booking')?.addEventListener('click',function(e){if(e.target===this)window.kshanchitraCloseEnquiry();});
+</script><script>
+(function(){
+ function bindKshanchitraFallback(){
+  var form=document.getElementById('bookingForm');
+  if(!form || form.dataset.fallbackBound==='1') return;
+  form.dataset.fallbackBound='1';
+  form.addEventListener('submit',async function(e){
+   e.preventDefault(); e.stopImmediatePropagation();
+   var btn=form.querySelector('button[type="submit"]');
+   var original=btn.textContent;
+   var phone=String(document.getElementById('phone').value||'').replace(/\\D/g,'');
+   if(phone.length!==10){alert('Please enter a valid 10-digit mobile number.');document.getElementById('phone').focus();return;}
+   var fd=new FormData(form);
+   var p={customer_name:String(fd.get('Name')||'').trim(),phone:String(fd.get('Phone')||'').trim(),shoot_type:String(fd.get('Shoot Type')||'').trim(),preferred_date:fd.get('Date')||null,city:String(fd.get('City')||'').trim(),area:String(fd.get('Area')||'').trim()||null,shoot_location:String(fd.get('Location')||'').trim()||null,budget:String(fd.get('Budget')||'').trim()||null,details:String(fd.get('Details')||'').trim()||null};
+   btn.disabled=true; btn.textContent='SAVING ENQUIRY…';
+   var old=document.getElementById('whatsappSendAction'); if(old)old.remove();
+   try{
+    var response=await fetch('https://wcviqgxrpsgywpxrymxi.supabase.co/rest/v1/kshanchitra_enquiries',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_wXDNcf7nw-6S1-_VSRtp-Q_SB45ldnk','Authorization':'Bearer sb_publishable_wXDNcf7nw-6S1-_VSRtp-Q_SB45ldnk','Prefer':'return=minimal'},body:JSON.stringify(p)});
+    if(!response.ok){var detail=await response.text();throw new Error('Save failed ('+response.status+'): '+detail);}
+    try{var rows=JSON.parse(localStorage.getItem('kshanchitra_customer_enquiries_v1')||'[]');rows.unshift(Object.assign({},p,{saved_at:new Date().toISOString()}));localStorage.setItem('kshanchitra_customer_enquiries_v1',JSON.stringify(rows.slice(0,30)));}catch(ignore){}
+    form.reset();
+    var msg=['नमस्कार! मला क्षणचित्रकडून '+p.shoot_type+' फोटोशूटबद्दल माहिती हवी आहे.','माझं नाव '+p.customer_name+' आहे आणि माझा मोबाईल क्रमांक '+p.phone+' आहे.',p.preferred_date?'मला फोटोशूटसाठी '+p.preferred_date+' ही तारीख योग्य आहे.':'',p.city?'मी '+p.city+(p.area?', '+p.area:'')+' येथे आहे.':'',p.shoot_location?'फोटोशूटचे ठिकाण: '+p.shoot_location+'.':'',p.budget?'माझं अंदाजे बजेट '+p.budget+' आहे.':'',p.details?'मला आणखी सांगायचं आहे: '+p.details:'','कृपया तुमची उपलब्धता आणि पुढील माहिती कळवाल का? धन्यवाद!'].filter(Boolean).join('\n');
+    window.location.href='https://wa.me/918689972697?text='+encodeURIComponent(msg);
+   }catch(err){console.error(err);alert('चौकशी जतन झाली नाही: '+err.message);}
+   finally{btn.disabled=false;btn.textContent=original;}
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindKshanchitraFallback);else bindKshanchitraFallback();
+})();
+</script>
+</body></html>
