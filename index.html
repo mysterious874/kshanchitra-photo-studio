@@ -62,6 +62,8 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
 .gallery-empty{font-size:12px;color:var(--muted);padding:12px 4px;margin:0}
 @media(max-width:600px){.card-gallery img{width:72%;height:190px}.service-card-wrap>.card{min-height:145px}}
 
+
+.quote-photo-gallery{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 1px 12px;margin:10px 0 14px;scrollbar-width:thin}.quote-photo-gallery img{width:clamp(190px,68%,260px);height:190px;flex:0 0 auto;object-fit:cover;border-radius:7px;scroll-snap-align:start;border:1px solid var(--line)}.quote-gallery-note{font-size:12px;color:var(--muted);margin:8px 0 14px}
 </style>
 <style>
 #booking.enquiry-open{display:block!important;position:fixed!important;inset:0!important;z-index:10000!important;overflow-y:auto!important;background:rgba(12,27,26,.72)!important;padding:22px 14px!important;overscroll-behavior:contain}
@@ -97,19 +99,11 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
 <main id="home">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Kshanchitra Photography Studio</div><h1>Your moments.<br><span>Our camera.</span><br>Memories forever.</h1><p>Beautiful photography for life's special moments. Weddings, portraits, family celebrations and more — captured with care.</p><a class="button" href="/contact.html">BOOK YOUR PHOTOSHOOT ↗</a><div class="small-note">Serving Nashik, Jalgaon, Dhule and nearby areas.</div></div><div class="hero-photo"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85" alt="Wedding couple photoshoot"></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-title"><div class="eyebrow">OUR SERVICES</div><h2>What would you like to capture?</h2><p>Choose a photoshoot category and send us your requirements.</p></div><div class="cards">
-<div class="service-card-wrap">
 <article class="card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Wedding shoot"><div class="card-copy"><h3>Wedding Shoot</h3><p>Beautiful memories of your special day.</p><div class="card-price">₹18,000 <span>onwards</span></div><button class="gallery-toggle" type="button" onclick="kshanchitraToggleGallery(this)">VIEW PHOTOS ↓</button><button onclick="kshanchitraChoose('Wedding & Engagement')">BOOK THIS SHOOT →</button></div></article>
-<div class="card-gallery"><p class="gallery-empty">Wedding portfolio photos will be added soon.</p></div></div>
-<div class="service-card-wrap">
 <article class="card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Pre-wedding shoot"><div class="card-copy"><h3>Pre-Wedding Shoot</h3><p>Creative couple and romantic portraits.</p><div class="card-price">₹8,000 <span>onwards</span></div><button class="gallery-toggle" type="button" onclick="kshanchitraToggleGallery(this)">VIEW PHOTOS ↓</button><button onclick="kshanchitraChoose('Pre-Wedding & Couple')">BOOK THIS SHOOT →</button></div></article>
-<div class="card-gallery" aria-label="Pre-wedding photographs"><img src="pre-wedding-01.webp" alt="Pre-wedding photograph 1"><img src="pre-wedding-02.webp" alt="Pre-wedding photograph 2"><img src="pre-wedding-03.webp" alt="Pre-wedding photograph 3"><img src="pre-wedding-04.webp" alt="Pre-wedding photograph 4"><img src="pre-wedding-05.webp" alt="Pre-wedding photograph 5"></div></div>
-<div class="service-card-wrap">
 <article class="card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=500&q=80" alt="Pre-birthday shoot"><div class="card-copy"><h3>Pre-Birthday Shoot</h3><p>Little smiles and happy birthday memories.</p><div class="card-price">₹3,500 <span>onwards</span></div><button class="gallery-toggle" type="button" onclick="kshanchitraToggleGallery(this)">VIEW PHOTOS ↓</button><button onclick="kshanchitraChoose('Baby & Birthday')">BOOK THIS SHOOT →</button></div></article>
-<div class="card-gallery"><p class="gallery-empty">Pre-birthday portfolio photos will be added soon.</p></div></div>
-<div class="service-card-wrap">
 <article class="card"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=500&q=80" alt="Maternity and babyshoot"><div class="card-copy"><h3>Maternity &amp; Babyshoot</h3><p>Celebrate motherhood and precious little moments.</p><div class="card-price">₹3,500 <span>onwards</span></div><button class="gallery-toggle" type="button" onclick="kshanchitraToggleGallery(this)">VIEW PHOTOS ↓</button><button onclick="kshanchitraChoose('Maternity & Family')">BOOK THIS SHOOT →</button></div></article>
-<div class="card-gallery" aria-label="Maternity and babyshoot photographs"><img src="maternity-and-baby-shower-01.webp" alt="Maternity and babyshoot photograph 1"><img src="maternity-and-baby-shower-02.webp" alt="Maternity and babyshoot photograph 2"><img src="maternity-and-baby-shower-03.webp" alt="Maternity and babyshoot photograph 3"><img src="maternity-and-baby-shower-04.webp" alt="Maternity and babyshoot photograph 4"><img src="maternity-and-baby-shower-05.webp" alt="Maternity and babyshoot photograph 5"></div></div>
-
+</div>
 <section class="about" id="about"><div class="wrap about-inner"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80" alt="Photographer holding a camera"><div><div class="eyebrow">ABOUT US</div><h2>Photography that feels like you.</h2><p>We make photoshoots comfortable, simple and personal. Tell us what you have in mind, and we'll help plan the shoot around your occasion, style and budget.</p><p>From a family portrait to a wedding celebration, every moment deserves to be remembered.</p><div class="studio-address"><div class="eyebrow">VISIT OUR STUDIO</div><p><strong>Shop No. 5027, 5th Floor, Roongta Shopping Hub</strong><br>Near Mumbai–Agra Highway, Nashik, Maharashtra – 422009</p><a href="https://www.google.com/maps/search/?api=1&query=Roongta+Shopping+Hub+Nashik+422009" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></div></div></div></section>
 <section class="about" id="photographers"><div class="wrap about-inner"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Professional camera used for photography"><div><div class="eyebrow">OUR PHOTOGRAPHER</div><h2>Behind every frame is a story.</h2><p>At क्षणचित्र Camera &amp; Films, we focus on capturing genuine emotions and meaningful moments. Our photographer works with you to plan a comfortable shoot that matches your occasion, style and vision.</p><p>Get in touch to discuss your photoshoot and availability.</p><a class="button" href="/contact.html">CONTACT THE STUDIO</a></div></div></section>
 <section class="services" id="branches"><div class="wrap"><div class="section-title"><div class="eyebrow">OUR BRANCH</div><h2>Serving you across nearby cities.</h2><p>We currently provide photography services in these areas. Please contact us to confirm availability at your location.</p></div><div class="cards"><article class="card"><div class="card-copy"><h3>Nashik</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Jalgaon</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Dhule</h3><p>Photography bookings and on-location shoots.</p></div></article><article class="card"><div class="card-copy"><h3>Nearby Areas</h3><p>Ask us about availability in your city or town.</p></div></article></div></div></section>
@@ -138,6 +132,7 @@ body[data-page="about"] main,body[data-page="photographers"] main,body[data-page
   <button class="quote-close" type="button" onclick="kshanchitraCloseQuote()" aria-label="Close">×</button>
   <div class="eyebrow">YOUR PHOTOSHOOT PLAN</div><h2 id="quoteTitle">A plan made for your moments</h2>
   <p class="quote-intro" id="quoteIntro">Suggested facilities included in your shoot.</p>
+  <div id="quotePhotoGallery" class="quote-photo-gallery" aria-label="Selected shoot photos"></div>
   <div id="quotePackageArea"></div>
   <div class="quote-list" id="quoteFeatures"></div>
   <label class="quote-label" for="quoteBudget">Select your budget</label>
@@ -257,6 +252,14 @@ function choose(v){
  window.currentQuoteType=v;
  const displayNames={'Wedding & Engagement':'Wedding','Pre-Wedding & Couple':'Pre Wedding','Baby & Birthday':'Pre Birthday Shoot','Maternity & Family':'Maternity and Babyshoot'};\n document.getElementById('quoteTitle').textContent=displayNames[v]||v;
  document.getElementById('quoteIntro').textContent='Choose a package budget that works for you.';
+ const photoSets={
+  'Pre-Wedding & Couple':['pre-wedding-01.webp','pre-wedding-02.webp','pre-wedding-03.webp','pre-wedding-04.webp','pre-wedding-05.webp'],
+  'Maternity & Family':['maternity-and-baby-shower-01.webp','maternity-and-baby-shower-02.webp','maternity-and-baby-shower-03.webp','maternity-and-baby-shower-04.webp','maternity-and-baby-shower-05.webp']
+ };
+ const photoGallery=document.getElementById('quotePhotoGallery');
+ const photos=photoSets[v]||[];
+ photoGallery.innerHTML=photos.length?photos.map((src,i)=>'<img src="'+src+'" alt="Selected shoot photo '+(i+1)+'" loading="lazy">').join(''):'<p class="quote-gallery-note">Portfolio photos for this shoot will be added soon.</p>';
+
  const packages=document.getElementById('quotePackageArea');
  if(v==='Wedding & Engagement'){
   packages.innerHTML='<div class="quote-packages"><div class="quote-package"><h3>Best Wedding</h3><strong>₹28,000</strong><p>35-page album · 300 photos · mini album & calendar · 2-hour 4K video · 2 pen drives</p></div><div class="quote-package"><h3>Premium Wedding</h3><strong>₹42,000</strong><p>Best package plus candid photography, cinematography, 2 reels and 1 trailer</p></div></div>';
