@@ -487,9 +487,9 @@ function kshanchitraToggleGallery(button){
 /* Photo galleries: natural horizontal swipe plus press-to-preview */
 .quote-photo-gallery,.card-gallery{touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch}
 .quote-photo-gallery img,.card-gallery img{cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#photoPreviewOverlay{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:18px}
+#photoPreviewOverlay{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:18px;overflow:hidden;touch-action:none}
 #photoPreviewOverlay.open{display:flex}
-#photoPreviewOverlay img{display:block;max-width:100%;max-height:88dvh;object-fit:contain;border-radius:6px}
+#photoPreviewOverlay img{display:block;max-width:100%;max-height:88dvh;object-fit:contain;border-radius:6px;touch-action:none;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none}
 #photoPreviewClose{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#173b3a;font-size:28px;line-height:1;cursor:pointer}
 </style>
 <div id="photoPreviewOverlay" role="dialog" aria-modal="true" aria-label="Photo preview">
@@ -502,6 +502,7 @@ function kshanchitraToggleGallery(button){
  const preview=document.getElementById('photoPreviewImage');
  const close=document.getElementById('photoPreviewClose');
  let holdTimer=null,startX=0,startY=0,activeImg=null,didOpen=false;
+  const points=new Map();let zoomScale=1,pinchStart=0,pinchScale=1;
  function openPreview(img){
   if(!img||!img.src||img.style.display==='none')return;
   preview.src=img.currentSrc||img.src;
@@ -510,7 +511,7 @@ function kshanchitraToggleGallery(button){
   didOpen=true;
  }
  function closePreview(){
-  overlay.classList.remove('open');preview.removeAttribute('src');
+  overlay.classList.remove('open');preview.removeAttribute('src');preview.style.transform='scale(1)';points.clear();zoomScale=1;pinchStart=0;
   document.body.style.overflow='';
  }
  function clearHold(){if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}}
