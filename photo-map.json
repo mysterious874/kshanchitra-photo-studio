@@ -1,0 +1,124 @@
+{
+  "selection_rule": "Exactly 5 photos selected from each non-empty photo folder.",
+  "folders": {
+    "maternity-and-baby-shower": [
+      {
+        "file": "maternity-and-baby-shower-01.webp",
+        "original": "website material/maternity and baby shower/_VKF3515.jpg",
+        "bytes": 93762,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "maternity-and-baby-shower-02.webp",
+        "original": "website material/maternity and baby shower/_VKF3518.jpg",
+        "bytes": 87590,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "maternity-and-baby-shower-03.webp",
+        "original": "website material/maternity and baby shower/_VKF3523.jpg",
+        "bytes": 93824,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "maternity-and-baby-shower-04.webp",
+        "original": "website material/maternity and baby shower/_VKF3525.jpg",
+        "bytes": 78160,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "maternity-and-baby-shower-05.webp",
+        "original": "website material/maternity and baby shower/_VKF3545.jpg",
+        "bytes": 88452,
+        "width": 933,
+        "height": 1400
+      }
+    ],
+    "pre-wedding": [
+      {
+        "file": "pre-wedding-01.webp",
+        "original": "website material/pre wedding/_RAJ2795.jpg",
+        "bytes": 60210,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-02.webp",
+        "original": "website material/pre wedding/_RAJ2826.jpg",
+        "bytes": 101992,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-03.webp",
+        "original": "website material/pre wedding/_RAJ2847.jpg",
+        "bytes": 75610,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-04.webp",
+        "original": "website material/pre wedding/_RAJ2937.jpg",
+        "bytes": 49888,
+        "width": 1400,
+        "height": 1120
+      },
+      {
+        "file": "pre-wedding-05.webp",
+        "original": "website material/pre wedding/_RAJ2950.jpg",
+        "bytes": 47000,
+        "width": 1400,
+        "height": 933
+      }
+    ],
+    "pre-wedding-new-folder": [
+      {
+        "file": "pre-wedding-new-folder-01.webp",
+        "original": "website material/pre wedding/New folder/_RAJ2964.jpg",
+        "bytes": 38230,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-new-folder-02.webp",
+        "original": "website material/pre wedding/New folder/_RAJ2965.jpg",
+        "bytes": 41592,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-new-folder-03.webp",
+        "original": "website material/pre wedding/New folder/_RAJ3007.jpg",
+        "bytes": 30546,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-new-folder-04.webp",
+        "original": "website material/pre wedding/New folder/_RAJ3010.jpg",
+        "bytes": 45012,
+        "width": 933,
+        "height": 1400
+      },
+      {
+        "file": "pre-wedding-new-folder-05.webp",
+        "original": "website material/pre wedding/New folder/_RAJ3095.jpg",
+        "bytes": 50060,
+        "width": 933,
+        "height": 1400
+      }
+    ]
+  },
+  "website_usage": {
+    "Maternity Shoot": "Use maternity-and-baby-shower-01.webp through -05.webp",
+    "Baby Shower Shoot": "No separate baby-shower-only images were supplied; do not reuse maternity images as baby-shower event photos.",
+    "Pre-Wedding Shoot": "Use pre-wedding-01.webp through -05.webp and pre-wedding-new-folder-01.webp through -05.webp as two distinct sets if desired.",
+    "Wedding Shoot": "No wedding folder photos were supplied.",
+    "Pre-Birthday Shoot": "No pre-birthday folder photos were supplied.",
+    "Model Shoot": "No model-shoot folder photos were supplied."
+  }
+}
